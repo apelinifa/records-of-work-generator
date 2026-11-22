@@ -1,157 +1,223 @@
-**Record of Work Generator**
+# Record of Work Generator
 
-Generate your Record of Work sheets (Word documents) for every class and subject you teach, every term, in a few minutes. Give the program your school's term dates, your timetable and your scheme of work; it works out the exact lesson dates (leaving out holidays and any days you block) and fills in the sheets.
+Generate your **Record of Work sheets** (Word documents) for every class and subject you teach, every term, in a few minutes.
 
-An AI assistant (Claude, ChatGPT, etc.) does the reading of your documents. The program writes the prompts for you, so you only copy, paste and save.
+Give the program your school's **term dates**, your **timetable** and your **scheme of work**. It works out the exact lesson dates, leaving out holidays and any days you block, and fills in the sheets.
 
-**What you get**
+An AI assistant (Claude, ChatGPT, etc.) reads your documents. The program writes the prompts for you, so you only copy, paste and save.
 
-One .docx per class per term, laid out as a Record of Work sheet:
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
-<img width="386" height="203" alt="image" src="https://github.com/user-attachments/assets/c8b68d6d-c115-47ab-b2fd-a792b8a09f9d" />
-The heading, school name, teacher name and the line under the title are all configurable. The table header repeats on every page.
+<!-- To add a screenshot of a finished sheet, save it as images/sample-sheet.png,
+     then delete this comment and use this line:
+![A finished Record of Work sheet](images/sample-sheet.png)
+-->
 
-**How it works**
- Term dates ─┐
-             ├─►  exact lesson dates per class and term  ─►  one AI prompt per class/term
- Timetable  ─┘     (holidays and blocked days left out)              │
-                                                                     ▼
-                              Word sheets  ◄─  your scheme of work + the prompt, given to an AI
+## Output
 
-Because the program tells the AI exactly how many lessons a class has in a term (and lists every date), the AI knows where to stop. The program then checks the reply and tells you if anything is missing.
+One `.docx` per class per term, laid out as a Record of Work sheet:
 
-**Requirements**
-Python 3.9 or newer
-The python-docx package
-An AI assistant that can read files or photos (for your documents)
+| Date | Topic | Details of Topic Taught | Teacher Comments | HOD Comments |
+|---|---|---|---|---|
+| Mon 14 Sep 2026 | Data Transmission: Structure of Data Packets | Structure of a data packet: header, payload and trailer. | Good understanding shown. | |
+| Tue 15 Sep 2026 | Data Transmission: Process of Packet Switching | How data is sent as packets and routed across a network. | Class was active and engaged. | |
 
-_python -m pip install python-docx_
+- The heading, school name, teacher name and the line under the title are configurable.
+- The table header repeats on every page.
 
-Install python-docx, not docx. They are different packages.
+## How it works
 
-The program itself works entirely offline. It only reads and writes files on your computer.
+```
+ Term dates ---+
+               +--> exact lesson dates per class and term --> one AI prompt per class and term
+ Timetable  ---+     (holidays and blocked days left out)                |
+                                                                         v
+                          Word sheets  <--  your scheme of work + the prompt, given to an AI
+```
 
-**Quick start**
-First run. Put record_of_work.py in its own folder and run it:
+The program tells the AI exactly how many lessons a class has in a term and lists every date, so the AI knows where to stop. The program then checks the reply and reports anything that is missing.
 
-_python record_of_work.py_
+## Requirements
 
-It asks for your name and school, then writes two prompts into a new ai_prompts folder.
+- Python 3.9 or newer
+- The `python-docx` package
+- An AI assistant that can read files or photos
 
-Term dates. Give the school's term dates to an AI together with ai_prompts/1 - Term dates.txt. Save the reply as input/term_dates.csv.
-Timetable. Give your timetable (photo, PDF, Word or Excel, in any layout) to an AI together with ai_prompts/2 - Timetable.txt. Save the reply as input/timetable.csv.
-Run again. The program shows your week period by period so you can check it against your paper timetable. It then asks for the full subject names, works out the lessons per term, and writes one prompt per class and term (ai_prompts/3 - ...).
-Scheme of work. For each class and term, give your scheme of work to an AI together with the matching 3 - ... prompt. Save each reply as a .csv file in input/lessons/.
-Run again. Choose how each class is doing (see below) and your Word documents are created.
+```bash
+python -m pip install python-docx
+```
 
-Next year, repeat steps 2–6 with the new term dates, timetable and scheme of work.
+Install `python-docx`, not `docx`. They are different packages.
 
-Saving the AI's reply as a CSV
+The program works entirely offline. It only reads and writes files on your computer.
 
-Copy only the code block from the AI's reply, paste it into Notepad, then File > Save As, set Save as type to All files, Encoding to UTF-8, and give it a name ending in .csv. File names don't matter; the program reads every .csv in input/lessons/.
+## Quick start
 
-Input file formats
+| Step | Action | Result |
+|:---:|---|---|
+| 1 | Put `record_of_work.py` in its own folder and run `python record_of_work.py`. Enter your name and school. | Two prompts are written to `ai_prompts/` |
+| 2 | Give the school's **term dates** to an AI with `ai_prompts/1 - Term dates.txt`. | Save the reply as `input/term_dates.csv` |
+| 3 | Give your **timetable** (photo, PDF, Word or Excel, any layout) to an AI with `ai_prompts/2 - Timetable.txt`. | Save the reply as `input/timetable.csv` |
+| 4 | Run the program again. Check the week it shows, period by period, against your paper timetable. Enter the full subject names when asked. | One prompt per class and term (`ai_prompts/3 - ...`) |
+| 5 | Give your **scheme of work** to an AI with each matching `3 - ...` prompt. | Save each reply in `input/lessons/` |
+| 6 | Run the program again. Choose how each class is doing. | Your Word documents are created |
 
-The AI creates these for you, but this is what the program expects.
+Next year, repeat steps 2 to 6 with the new term dates, timetable and scheme of work.
 
-input/term_dates.csv: one row per term. Breaks lists days or periods inside the term with no lessons (half-term, public holidays, exam weeks). Separate entries with ;, or write none.
+### Saving an AI reply as a CSV file
 
-__csv_
+1. Copy only the code block from the AI's reply.
+2. Paste it into Notepad.
+3. Choose **File > Save As**. Set *Save as type* to **All files** and *Encoding* to **UTF-8**.
+4. Give it a name ending in `.csv`.
+
+File names do not matter. The program reads every `.csv` in `input/lessons/`.
+
+## Commands
+
+| Command | Description |
+|---|---|
+| `python record_of_work.py` | Run the next step of the workflow |
+| `python record_of_work.py --block` | Add or remove blocked days |
+| `python record_of_work.py --reset-classes` | Forget the saved subject names and timetable choices |
+
+## Input file formats
+
+The AI creates these files for you. This is what the program expects.
+
+### `input/term_dates.csv`
+
+One row per term. `Breaks` lists days or periods inside the term with no lessons (half-term, public holidays, exam weeks). Separate entries with `;`, or write `none`.
+
+```csv
 Term,Start_Date,End_Date,Breaks
 Term 1,2026-09-01,2026-12-04,2026-10-12 to 2026-10-16; 2026-10-20
-Term 2,2027-01-11,2027-04-02,none_
+Term 2,2027-01-11,2027-04-02,none
+```
 
-Dates can be written _2026-10-12, 12/10/2026, 12-10-2026 or 12 Oct 2026._
+Accepted date formats: `2026-10-12`, `12/10/2026`, `12-10-2026`, `12 Oct 2026`.
 
-input/timetable.csv: one row per lesson period. A double lesson is two rows. Day names can be Monday, Mon or Mo.
+### `input/timetable.csv`
 
-__csv_
+One row per lesson period. A double lesson is two rows. Day names can be `Monday`, `Mon` or `Mo`.
+
+```csv
 Day,Period,Start,End,Year,Subject
 Monday,1,08:00,08:50,Year 9,ICT
-Monday,2,08:50,09:40,Year 10,COMP SCIE_
+Monday,2,08:50,09:40,Year 10,COMP SCIE
+```
 
-Subjects are written as printed on the timetable. The program asks you once for the full name to show on the sheet (e.g. Computer Science (0478)) and remembers it.
+Subjects are written as printed on the timetable. The program asks once for the full name to show on the sheet, for example `Computer Science (0478)`, and remembers it.
 
-input/lessons/*.csv: the scheme of work spread over the lesson slots.
+### `input/lessons/*.csv`
 
-__csv_
+The scheme of work spread over the lesson slots.
+
+```csv
 Year,Subject,Term,Slot,Date,Topic,Details
-Year 10,Computer Science (0478),Term 1,1,Tue 1 Sep 2026,Data Transmission,"Structure of a data packet: header, payload and trailer."_
+Year 10,Computer Science (0478),Term 1,1,Tue 1 Sep 2026,Data Transmission,"Structure of a data packet: header, payload and trailer."
+```
 
-Year, Subject and Term must match what the program has (capital letters don't matter). The program always uses its own dates, so a wrong date in the AI's reply does no harm.
+- `Year`, `Subject` and `Term` must match what the program has. Capital letters do not matter.
+- The program always uses its own dates, so a wrong date in the AI's reply does no harm.
 
-Days with no lessons (optional)
+## Blocking days (optional)
 
-For teacher absence, school events or trips:
+Use this for teacher absence, school events or trips. Run:
 
-_python record_of_work.py --block_
+```bash
+python record_of_work.py --block
+```
 
-A short menu asks for a date or period, a reason, and which classes (press Enter for all, or type e.g. Year 10). Entries are saved in input/blocked_days.csv, which you can also edit by hand:
+The menu asks for a date or period, a reason, and which classes. Entries are saved in `input/blocked_days.csv`, which you can also edit by hand:
 
-csv
+```csv
 Date,Reason,Class
 2026-10-07,Absent,
 2026-10-26 to 2026-10-27,Sports Day,Year 10
+```
 
-Class can be a year (Year 10), a subject, or both (Year 10 Computer Science (0478)). Separate several with ;. Leave it empty for all your classes.
+| Class column | Blocks |
+|---|---|
+| Empty | All your classes |
+| `Year 10` | That year only |
+| `Computer Science (0478)` | That subject only |
+| `Year 10 Computer Science (0478)` | That year and subject |
+| `Year 10; Year 11` | Several (separate with `;`) |
 
-Blocked days are treated like holidays: the lessons move on to the next available date, just as they would in real life. If you block a day after the AI has filled the slots, the content keeps its order and shifts forward. Any lessons that no longer fit before the end of the term are listed by name and left off the sheet.
+- Blocked days are treated like holidays. Lessons move on to the next available date.
+- If you block a day after the AI has filled the slots, the content keeps its order and shifts forward. Lessons that no longer fit before the end of the term are listed by name and left off the sheet.
+- Blocking works by whole days. If you miss only part of a day, block the classes you missed.
 
-Blocking works by whole days. If you miss only part of a day, block the classes you missed.
-
-Teacher Comments
+## Teacher Comments
 
 For each class and term the program asks:
 
+```
 1. Doing well
 2. Average
 3. Struggling
 4. Leave the comments blank
+```
 
-Your choice fills the Teacher Comments column from a bank of ready-made comments, shuffled so that the same comment never appears twice in a row. Rows with no lesson stay blank. Edit or add comments under "comments" in input/settings.json.
+- Your choice fills the Teacher Comments column from a bank of ready-made comments.
+- Comments are shuffled so the same one never appears twice in a row. Rows with no lesson stay blank.
+- Edit or add comments under `"comments"` in `input/settings.json`.
+- Comments are written for every lesson, including lessons that have not happened yet. Review the sheet before treating it as a record of what was taught. Choose option 4 to write your own.
 
-The comments are written for every lesson, including ones that haven't happened yet, so review the sheet before treating it as a record of what was taught. Choose option 4 to write your own.
+## Settings
 
-**Settings**
+Saved in `input/settings.json`. It can be edited in any text editor.
 
-Saved in input/settings.json. You can edit it in any text editor.
+| Key | Meaning |
+|---|---|
+| `teacher` | Name printed on the sheet |
+| `school` | School name |
+| `heading` | Title at the top (default: school name followed by "RECORD OF WORK SHEET") |
+| `intro` | The line under the title |
+| `output_dir` | Where documents are saved (default: `Documents/Records of Work`). On Windows use double backslashes, for example `"C:\\Records"` |
+| `comments` | The `well`, `average` and `struggling` comment banks |
+| `subject_names` | Timetable subject name and the full name shown on the sheet |
+| `classes` | Classes and teaching days (set from the timetable) |
 
-**Commands and What it does**
-python record_of_work.py  	Run the next step of the workflow
-python record_of_work.py   --block	Add or remove blocked days
-python record_of_work.py   --reset-classes	Forget the saved subject names and timetable choices
+## Folder layout
 
-**Folder layout**
+```
 record_of_work.py
-ai_prompts/            prompts the program writes for you
+ai_prompts/              prompts written by the program
 input/
-├── term_dates.csv
-├── timetable.csv
-├── blocked_days.csv   optional
-├── settings.json      created by the program
-└── lessons/           the AI's scheme-of-work replies (one CSV per class and term)
+  term_dates.csv
+  timetable.csv
+  blocked_days.csv       optional
+  settings.json          created by the program
+  lessons/               AI replies, one CSV per class and term
 
 Documents/Records of Work/<year>/
-├── Record of Work - Year 10 Computer Science (0478) - 2026 Term 1.docx
-└── _backup/           earlier versions of any file that was replaced
+  Record of Work - Year 10 Computer Science (0478) - 2026 Term 1.docx
+  _backup/               earlier versions of any file that was replaced
+```
 
-Re-running the program never overwrites a sheet silently: the old copy is saved in _backup first.
+Running the program again never overwrites a sheet silently. The old copy is saved in `_backup` first.
 
-**Troubleshooting and Problem	Fix**
-ModuleNotFoundError: No module named 'docx', or yellow warnings in VS Code	Run python -m pip install python-docx. In VS Code, choose the right interpreter with Python: Select Interpreter.
-"Rows do not match any class and term you entered"	The Year, Subject or Term in the AI's CSV doesn't match. Spell it exactly as the program shows it, with the same bracketed code.
-The AI gave fewer lessons than there are slots	The sheet is still created, with blank rows. Use the 3b - ... (continue).txt prompt the program writes, save the new reply in input/lessons/, and run again.
-"Could not save. Close the file in Word"	Close the .docx and run again.
-The saved file is called something.csv.txt	In Notepad, set Save as type to All files.
-The week shown looks wrong	The AI misread the timetable. Choose option 3 ("Something is wrong") to type your classes by hand, or correct timetable.csv and run again. A straight photo, or a PDF export, reads more accurately than a sideways photo.
-A subject shows the wrong name	Run with --reset-classes and enter the full name again.
+## Troubleshooting
 
-**Limitations**
-One weekly pattern: timetables that alternate between Week A and Week B are not supported yet.
-Blocked days work by whole days (and optionally by class), not by period.
-The AI can misread a timetable or scheme of work, especially from a photo. The program shows your week and reports gaps so you can check, but the final check is yours.
-The scheme of work is spread over the lesson slots by the AI, so skim the result to make sure the pacing matches your plans.
+| Problem | Fix |
+|---|---|
+| `ModuleNotFoundError: No module named 'docx'`, or yellow warnings in VS Code | Run `python -m pip install python-docx`. In VS Code, select the correct interpreter with **Python: Select Interpreter**. |
+| "Rows do not match any class and term you entered" | The `Year`, `Subject` or `Term` in the AI's CSV does not match. Spell it exactly as the program shows it, including any bracketed code. |
+| The AI gave fewer lessons than there are slots | The sheet is still created, with blank rows. Use the `3b - ... (continue).txt` prompt, save the new reply in `input/lessons/`, and run again. |
+| "Could not save. Close the file in Word" | Close the `.docx` file and run again. |
+| The saved file is named `something.csv.txt` | In Notepad, set *Save as type* to **All files**. |
+| The week shown looks wrong | The AI misread the timetable. Choose option 3 ("Something is wrong") to type your classes by hand, or correct `timetable.csv` and run again. A straight photo or a PDF export reads more accurately than a sideways photo. |
+| A subject shows the wrong name | Run with `--reset-classes` and enter the full name again. |
 
-**Privacy**
+## Limitations
+
+- One weekly pattern. Timetables that alternate between Week A and Week B are not supported.
+- Blocking works by whole days (and optionally by class), not by period.
+- The AI can misread a timetable or scheme of work, especially from a photo. The program shows your week and reports gaps so you can check, but the final check is yours.
+- The AI spreads the scheme of work over the lesson slots. Skim the result to make sure the pacing matches your plans.
+
+## Privacy
 
 The program runs on your computer and sends nothing anywhere. What you upload to an AI assistant (your timetable, scheme of work and term dates) is governed by that service's own privacy terms. No student names or records are needed.
