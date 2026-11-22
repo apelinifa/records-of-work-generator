@@ -17,10 +17,8 @@ An AI assistant (Claude, ChatGPT, etc.) reads your documents. The program writes
 
 One `.docx` per class per term, laid out as a Record of Work sheet:
 
-| Date | Topic | Details of Topic Taught | Teacher Comments | HOD Comments |
-|---|---|---|---|---|
-| Mon 14 Sep 2026 | Data Transmission: Structure of Data Packets | Structure of a data packet: header, payload and trailer. | Good understanding shown. | |
-| Tue 15 Sep 2026 | Data Transmission: Process of Packet Switching | How data is sent as packets and routed across a network. | Class was active and engaged. | |
+<img width="771" height="406" alt="image" src="https://github.com/user-attachments/assets/338a02e0-7283-4d78-ace5-1ffcaa22081a" />
+
 
 - The heading, school name, teacher name and the line under the title are configurable.
 - The table header repeats on every page.
